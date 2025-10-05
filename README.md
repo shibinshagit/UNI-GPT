@@ -1,123 +1,185 @@
-# Uni-GPT Voice Assistant (MVP Demo)
+# Uni-GPT Voice Assistant
 
-🎙️ Professional voice-powered AI assistant for UniQube bathroom pods and kitchens. Built with OpenAI GPT-4o-mini and Web Speech API.
+🎙️ Professional voice-powered AI assistant for UniQube bathroom pods and kitchens. Built with Next.js, OpenAI GPT-4o-mini, and Web Speech API.
+
+![Uni-GPT](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss)
+![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991?logo=openai)
 
 ## ✨ Features
 
 - **🎤 Voice-First Interface** - Hands-free interaction using Web Speech API
-- **🧠 GPT-4o-mini Powered** - Advanced conversational AI
-- **💬 Context-Aware** - Maintains conversation history
-- **🎨 Beautiful UI** - Professional design with voice visualization
-- **⚙️ Fully Configurable** - Adjust model, temperature, prompts, voice settings
-- **🔄 Continuous Mode** - Optional auto-listen for seamless conversations
-- **📱 Responsive** - Works on desktop and mobile devices
+- **🔒 Secure Backend** - API keys stored server-side, never exposed to client
+- **🧠 GPT-4o-mini Powered** - Advanced conversational AI with context awareness
+- **💬 Conversation History** - Maintains context across multiple exchanges
+- **🎨 Beautiful UI** - Animated voice visualization with Tailwind CSS
+- **🔄 Continuous Mode** - Optional auto-listen for seamless dialogue
+- **📱 Responsive Design** - Works on desktop and mobile
+- **⚡ Fast & Optimized** - Next.js 15 with Edge Runtime
 
 ## 🚀 Quick Start
 
-### Deploy to Vercel (Recommended)
+### Prerequisites
 
-1. **Click to Deploy:**
-   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/uni-gpt)
+- Node.js 18+ installed
+- OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
 
-2. **Or use Vercel CLI:**
+### Installation
+
+1. **Clone the repository:**
    ```bash
-   npm i -g vercel
-   vercel
+   git clone https://github.com/shibinshagit/UNI-GPT.git
+   cd UNI-GPT
    ```
 
-### Local Development
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-Simply open `index.html` in a modern browser (Chrome or Edge recommended for best compatibility).
+3. **Configure environment variables:**
+   ```bash
+   cp .env.example .env.local
+   ```
 
-Or serve locally:
-```bash
-# Python
-python -m http.server 8080
+   Edit `.env.local` and add your OpenAI API key:
+   ```env
+   OPENAI_API_KEY=your_openai_api_key_here
+   OPENAI_MODEL=gpt-4o-mini
+   ```
 
-# Node.js
-npx serve
-```
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-Then visit `http://localhost:8080`
+5. **Open your browser:**
+   Visit `http://localhost:3000`
+
+## 🌐 Deploy to Vercel
+
+### One-Click Deploy
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/shibinshagit/UNI-GPT&env=OPENAI_API_KEY,OPENAI_MODEL)
+
+### Manual Deployment
+
+1. **Push to GitHub** (if not already done)
+
+2. **Import to Vercel:**
+   - Go to [vercel.com](https://vercel.com)
+   - Click "Add New Project"
+   - Import your GitHub repository
+   - Add environment variables:
+     - `OPENAI_API_KEY`: Your OpenAI API key
+     - `OPENAI_MODEL`: `gpt-4o-mini`
+   - Click "Deploy"
+
+3. **Your app will be live at:** `https://your-project.vercel.app`
 
 ## 🎯 Usage
 
 1. **Click the microphone button** or the animated orb
-2. **Speak your question** (e.g., "What's the weather today?")
-3. **Listen to the response** - The assistant will speak back
-4. **Optional:** Enable "Continuous Conversation Mode" in settings for hands-free back-and-forth
-
-### Example Queries
-
-- "What's my schedule for today?"
-- "Give me the weather forecast"
-- "Add milk to my grocery list"
-- "What can I cook with chicken and tomatoes?"
-- "Set the lights to 40%"
-
-## ⚙️ Configuration
-
-Click the **⚙️ Settings** button to configure:
-
-- **API Key**: Your OpenAI API key
-- **Model**: Choose between GPT-4o-mini, GPT-4o, or GPT-4 Turbo
-- **Temperature**: Control response creativity (0.0 - 1.0)
-- **System Prompt**: Customize the assistant's behavior and personality
-- **Voice**: Select from available system voices
-- **Speech Rate**: Adjust speaking speed (0.5 - 2.0x)
-- **Auto-Listen**: Enable continuous conversation mode
-
-All settings are saved to browser localStorage.
+2. **Speak your request** when you see "Listening..."
+   - "What's the weather today?"
+   - "What's on my schedule?"
+   - "Add eggs to my grocery list"
+   - "What can I cook with chicken?"
+3. **Listen to the response** - The assistant speaks back automatically
+4. **Optional:** Enable "Continuous Conversation Mode" for hands-free dialogue
 
 ## 📁 Project Structure
 
 ```
-UNI-Gpt/
-├── index.html       # Main application
-├── styles.css       # Professional styling & animations
-├── app.js           # Voice recognition, OpenAI integration, speech synthesis
-├── vercel.json      # Vercel deployment config
-├── .gitignore       # Git ignore rules
-└── README.md        # This file
+UNI-GPT/
+├── app/
+│   ├── api/
+│   │   └── chat/
+│   │       └── route.ts      # OpenAI API endpoint (server-side)
+│   ├── globals.css           # Global styles & animations
+│   ├── layout.tsx            # Root layout
+│   └── page.tsx              # Main voice assistant UI
+├── public/                   # Static assets
+├── .env.local                # Environment variables (not committed)
+├── .env.example              # Environment template
+├── next.config.ts            # Next.js configuration
+├── tailwind.config.ts        # Tailwind CSS configuration
+├── tsconfig.json             # TypeScript configuration
+└── package.json              # Dependencies & scripts
 ```
 
 ## 🔧 Technical Details
 
-### Technologies Used
+### Architecture
 
-- **Web Speech API** - Browser-native speech recognition and synthesis
-- **OpenAI API** - GPT-4o-mini for intelligent responses
-- **Vanilla JavaScript** - No frameworks, lightweight and fast
-- **CSS3 Animations** - Smooth voice visualizations
+- **Frontend:** Next.js 15 (App Router) with TypeScript
+- **Styling:** Tailwind CSS 4 with custom animations
+- **Voice Input:** Web Speech API (browser-native)
+- **Voice Output:** Speech Synthesis API (browser-native)
+- **AI Backend:** OpenAI GPT-4o-mini via Next.js API Route
+- **Runtime:** Edge Runtime for low latency
+
+### API Route
+
+The `/api/chat` endpoint:
+- Runs on Vercel Edge Runtime (ultra-fast, globally distributed)
+- Accepts `messages` array and `temperature` parameter
+- Returns AI-generated responses
+- API key secured server-side, never exposed to client
 
 ### Browser Compatibility
 
-- ✅ Google Chrome (Recommended)
-- ✅ Microsoft Edge
-- ⚠️ Safari (Limited speech recognition support)
-- ⚠️ Firefox (No speech recognition support)
+| Browser | Speech Recognition | Text-to-Speech | Status |
+|---------|-------------------|----------------|--------|
+| Chrome | ✅ Full Support | ✅ Full Support | ✅ **Recommended** |
+| Edge | ✅ Full Support | ✅ Full Support | ✅ **Recommended** |
+| Safari | ⚠️ Limited | ✅ Works | ⚠️ Partial |
+| Firefox | ❌ Not Supported | ✅ Works | ❌ Not Recommended |
 
-### Privacy & Security
+**Note:** Chrome or Edge required for voice input!
 
-- **No backend required** - All processing happens client-side
-- **API key stored locally** - Saved in browser localStorage only
-- **No conversation logging** - History cleared on refresh (unless saved locally)
-- **Secure HTTPS** - Required for microphone access
+## 🔒 Privacy & Security
+
+- **API keys server-side only** - Never exposed to client/browser
+- **No conversation logging** - Conversations not stored on servers
+- **HTTPS required** - Microphone access requires secure connection (Vercel provides this automatically)
+- **Environment variables** - Sensitive data in `.env.local` (gitignored)
+
+## 🛠️ Development
+
+### Available Scripts
+
+```bash
+npm run dev      # Start development server (localhost:3000)
+npm run build    # Build for production
+npm run start    # Start production server
+npm run lint     # Run ESLint
+```
+
+### Environment Variables
+
+Create a `.env.local` file with:
+
+```env
+OPENAI_API_KEY=sk-...          # Your OpenAI API key (required)
+OPENAI_MODEL=gpt-4o-mini        # Model to use (optional, defaults to gpt-4o-mini)
+```
 
 ## 🗺️ Roadmap
 
-This demo will evolve into the full Uni-GPT system with:
+This MVP will evolve into the full Uni-GPT system:
 
 ### Phase 2 - Skills Integration
-- ✅ Calendar management (Google Calendar)
-- ✅ Email summaries (Gmail)
-- ✅ Weather forecasts (OpenWeather API)
+- ✅ Google Calendar integration
+- ✅ Gmail integration
+- ✅ Weather API (OpenWeather)
 - ✅ News briefings (RSS feeds)
 - ✅ Recipe suggestions & cooking timers
 - ✅ Grocery list management
 - ✅ Smart home controls (Matter/MQTT)
 
-### Phase 3 - Device Deployment
+### Phase 3 - Hardware Deployment
 - Wake word detection ("Uni")
 - Offline ASR with Whisper
 - Low-latency TTS with Piper
@@ -125,14 +187,32 @@ This demo will evolve into the full Uni-GPT system with:
 - 80-85dB noise resistance
 - Hardware mute switch
 
-## 🤝 Contributing
+## 🐛 Troubleshooting
 
-This is a client demo project. For production deployment questions, contact the UniQube team.
+### "Speech recognition not supported"
+- Use Chrome or Edge browser
+- Ensure you're on HTTPS (required for microphone access)
+- Grant microphone permissions when prompted
+
+### API Errors
+- Verify `OPENAI_API_KEY` in `.env.local`
+- Check you have OpenAI credits
+- Ensure you're online
+- Check Vercel function logs if deployed
+
+### Voice Not Working
+- Check browser compatibility
+- Ensure speakers/audio are on
+- Try different voice in browser settings
 
 ## 📄 License
 
 Proprietary - UniQube Technologies
 
+## 🤝 Contributing
+
+This is a client project. For questions or contributions, contact the UniQube team.
+
 ---
 
-**Built for UniQube** | Powered by OpenAI GPT-4o-mini
+**Built for UniQube** | Powered by OpenAI GPT-4o-mini | Created with [Claude Code](https://claude.com/claude-code)
